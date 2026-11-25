@@ -192,6 +192,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;c
 .ico-sun{display:none}:root[data-theme="dark"] .ico-sun{display:block}:root[data-theme="dark"] .ico-moon{display:none}
 :root[data-theme="dark"]{color-scheme:dark}
 html.tt *,html.tt *::before,html.tt *::after{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s!important}
+:root{--glow-a:rgba(255,143,196,.5);--glow-b:rgba(29,107,71,.26);--glow-c:rgba(255,143,196,.32)}
+:root[data-theme="dark"]{--glow-a:rgba(255,143,196,.2);--glow-b:rgba(70,185,135,.26);--glow-c:rgba(255,143,196,.14)}
+.glow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.glow i{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.glow i:nth-child(1){width:60vmax;height:60vmax;right:-18vmax;top:-14vmax;background:var(--glow-a);animation:gd1 26s ease-in-out infinite alternate;translate:0 calc(var(--sc,0)*30vh)}
+.glow i:nth-child(2){width:55vmax;height:55vmax;left:-22vmax;top:30vh;background:var(--glow-b);animation:gd2 32s ease-in-out infinite alternate;translate:0 calc(var(--sc,0)*-24vh)}
+.glow i:nth-child(3){width:42vmax;height:42vmax;right:-8vmax;bottom:-18vmax;background:var(--glow-c);animation:gd3 22s ease-in-out infinite alternate}
+@keyframes gd1{to{transform:translate(-9vmax,10vmax) scale(1.12)}}
+@keyframes gd2{to{transform:translate(12vmax,-8vmax) scale(1.08)}}
+@keyframes gd3{to{transform:translate(-12vmax,-9vmax) scale(1.15)}}
+@supports (background:color-mix(in srgb,red,blue)){header{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+@media(max-width:700px){.glow i{filter:blur(60px)}}
 .prog{position:absolute;left:0;right:0;bottom:-2.5px;height:4px;background:var(--pink);transform:scaleX(var(--sp,0));transform-origin:left;z-index:1;pointer-events:none}
 .follow{margin:22px 0 0;color:var(--muted)}.follow a{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--pink);text-underline-offset:3px}
 .soc{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px}.btn.s{padding:9px 20px;font-size:.95rem}
@@ -238,6 +250,7 @@ a.tile:hover,.card:hover,.gallery figure:hover,.col:hover{translate:0 -6px}
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
 <header><div class="prog" aria-hidden="true"></div><div class="wrap bar">
   <a class="logo" href="#top">Felicia<span>✦</span></a>
   <div class="hb"><nav id="nav" aria-label="Primary"><a href="#work">Work</a><a href="#featured">Featured</a><a href="#process">Process</a><a href="#gallery">Gallery</a><a href="#journey">Journey</a><a href="#about">About</a><a class="cta" href="#contact">Say hi</a></nav><button type="button" id="themeBtn" aria-label="Switch to dark mode"><svg class="ico-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></button><button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button></div>
@@ -290,7 +303,7 @@ a.tile:hover,.card:hover,.gallery figure:hover,.col:hover{translate:0 -6px}
     </a>
     <a class="vid tt" data-a="right" href="https://www.tiktok.com/@fellikplimmedia/video/7602147000959749394" target="_blank" rel="noopener noreferrer">
       <div class="vthumb"><span class="play" aria-hidden="true"></span></div>
-      <div class="vbody"><span class="plat">TikTok</span><h3>Watch my latest on TikTok</h3><p>@fellikplimmedia, 69K followers</p></div>
+      <div class="vbody"><span class="plat">TikTok</span><h3>President Mahama arrives in Dubai for the 2026 World Government Summit</h3><p>@fellikplimmedia, 69K followers</p></div>
     </a>
   </div>
   <p class="more" data-a="rise">More on <a href="https://www.youtube.com/@fellikplimmedia" target="_blank" rel="noopener noreferrer">YouTube</a> and <a href="https://www.tiktok.com/@fellikplimmedia" target="_blank" rel="noopener noreferrer">TikTok</a>.</p>
@@ -414,7 +427,7 @@ a.tile:hover,.card:hover,.gallery figure:hover,.col:hover{translate:0 -6px}
   if(rm||!('IntersectionObserver' in window)){$('[data-a]').forEach(function(e){e.classList.add('in')})}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);show(x.target)}})},{threshold:.12,rootMargin:'0px 0px -5% 0px'});$('[data-a]').forEach(function(e){io.observe(e)})}
   var prog=document.querySelector('.prog'),tl=document.querySelector('.tline'),tick=false;
-  function onS(){if(tick)return;tick=true;requestAnimationFrame(function(){var h=root.scrollHeight-innerHeight;prog.style.setProperty('--sp',h>0?Math.min(1,scrollY/h):0);var r=tl.getBoundingClientRect();tl.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height)));tick=false})}
+  function onS(){if(tick)return;tick=true;requestAnimationFrame(function(){var h=root.scrollHeight-innerHeight;var sc=h>0?Math.min(1,scrollY/h):0;prog.style.setProperty('--sp',sc);root.style.setProperty('--sc',sc);var r=tl.getBoundingClientRect();tl.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height)));tick=false})}
   addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
   var lb=document.getElementById('lb'),gal=document.querySelector('.gallery'),figs=$('.gallery figure'),idx=0,cur=[];
   function vis(){return figs.filter(function(f){return !f.hidden}).map(function(f){return f.querySelector('.shot')})}
